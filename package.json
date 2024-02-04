@@ -6,9 +6,9 @@
   "license": "BUSL-1.1",
   "scripts": {
     "compile": "hardhat compile",
-    "build": "yarn build:api && yarn build:react",
-    "build:api": "yarn wagmi generate --config ./wagmi/wagmi.config.api.ts",
-    "build:react": "yarn wagmi generate --config ./wagmi/wagmi.config.react.ts",
+    "build": "node init && yarn build:api && yarn build:react",
+    "build:api": "node init && yarn wagmi generate --config ./wagmi/wagmi.config.api.ts",
+    "build:react": "node init && yarn wagmi generate --config ./wagmi/wagmi.config.react.ts",
     "slither": "slither . --exclude-dependencies --exclude-optimization --exclude-informational --exclude-low --exclude-medium  --no-fail-pedantic --fail-high",
     "arbitrum:mainnet:deploy:local-contract": "dotenv -- bash -c 'forge script ./script/deployment/00_DeployLocalContract.s.sol --rpc-url $ARBITRUM_MAINNET_RPC --broadcast'",
     "arbitrum:mainnet:deploy:eco-pyth": "dotenv -- bash -c 'forge script ./script/deployment/01_DeployEcoPyth.s.sol --rpc-url $ARBITRUM_MAINNET_RPC --broadcast'",
@@ -107,6 +107,7 @@
     "@openzeppelin/hardhat-upgrades": "^1.22.1",
     "@types/lodash": "^4.14.195",
     "json-to-graphql-query": "^2.2.5",
+    "node-fetch": "^3.3.2",
     "wagmi": "^0.12.7"
   }
 }
